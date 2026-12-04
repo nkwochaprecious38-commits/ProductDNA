@@ -14,7 +14,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:py-20">
           <div className="reveal">
             <span className="inline-flex items-center gap-2 rounded-lg bg-white/80 px-3 py-1.5 text-xs font-semibold shadow"><span className="rounded bg-indigo-100 px-1.5 py-0.5 text-brand">NEW</span>Introducing ProductDNA Intelligence</span>
-            <h1 className="mt-6 text-5xl font-bold leading-[1.08] sm:text-6xl">AI can't recommend what it can't understand.</h1>
+            <h1 className="mt-6 text-5xl font-bold leading-[1.1] sm:text-[3.4rem] lg:text-[3.5rem]">AI can't recommend what it can't understand.</h1>
             <p className="mt-6 max-w-xl text-xl leading-relaxed">ProductDNA makes your products understandable to search engines, ad platforms and AI agents that decide what shoppers see.</p>
             <p className="mt-4 max-w-md text-xl leading-relaxed text-slate-500">The product intelligence engine for AI commerce.</p>
             <div className="mt-8 flex flex-wrap items-center gap-6"><Link href="/free-feed-audit" className="btn-primary px-8 py-4">Free Feed Audit</Link><Link href="/book-a-demo" className="btn-ghost">Book a Demo <ArrowRight size={14} /></Link></div>
