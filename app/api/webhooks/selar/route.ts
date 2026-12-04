@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   const b = await req.json().catch(() => null) as { email?: string; plan?: string; status?: string } | null;
   if (!b?.email || !["starter", "growth", "scale"].includes(b.plan || "")) return NextResponse.json({ error: "Bad payload" }, { status: 400 });
   const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, svc);
-  const { error } = await admin.from("profiles").update({ plan: b.plan, plan_status: b.status === "cancelled" ? "cancelled" : "active", credits_used: 0 }).eq("email", b.email);
+  const { error } = await admin.from("pdna_profiles").update({ plan: b.plan, plan_status: b.status === "cancelled" ? "cancelled" : "active", credits_used: 0 }).eq("email", b.email);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ ok: true });
 }

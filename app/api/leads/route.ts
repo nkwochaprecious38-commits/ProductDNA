@@ -6,7 +6,7 @@ export async function POST(req: Request) {
   const parsed = S.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Please check the form fields." }, { status: 400 });
   const sb = await supabaseServer();
-  const { error } = await sb.from("leads").insert(parsed.data);
+  const { error } = await sb.from("pdna_leads").insert(parsed.data);
   if (error) return NextResponse.json({ error: "Could not save your request right now. Please try again later." }, { status: 500 });
   return NextResponse.json({ ok: true });
 }

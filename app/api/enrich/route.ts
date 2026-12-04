@@ -13,12 +13,12 @@ export async function POST(req: Request) {
   const body = Body.safeParse(await req.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: "Select between 1 and 25 products." }, { status: 400 });
 
-  const { data: rows, error } = await sb.from("products").select("*").in("id", body.data.ids);
+  const { data: rows, error } = await sb.from("pdna_products").select("*").in("id", body.data.ids);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   const products = (rows || []) as Product[];
   if (!products.length) return NextResponse.json({ error: "No matching products." }, { status: 404 });
 
-  const { data: left, error: cErr } = await sb.rpc("consume_credits", { n: products.length });
+  const { data: left, error: cErr } = await sb.rpc("pdna_consume_credits", { n: products.length });
   if (cErr) return NextResponse.json({ error: "Credit check failed. Has the database schema been installed?" }, { status: 500 });
   if (left === -1) return NextResponse.json({ error: "Not enough credits. Upgrade your plan on the Billing page." }, { status: 402 });
 
@@ -30,9 +30,9 @@ export async function POST(req: Request) {
     catch (e) { enriched = rulesEnrich(p); note = `AI unavailable (${(e as Error).message}); used rules engine`; }
     const before = scoreProduct(p).total;
     const after = scoreEnrichedProduct({ ...p, enriched }).total;
-    await sb.from("products").update({ enriched, score_before: before, score_after: after, updated_at: new Date().toISOString() }).eq("id", p.id!);
+    await sb.from("pdna_products").update({ enriched, score_before: before, score_after: after, updated_at: new Date().toISOString() }).eq("id", p.id!);
     results.push({ id: p.id!, source: enriched.source, before, after, error: note });
   }
-  await sb.from("usage_events").insert({ user_id: user.id, kind: "enrich", credits: products.length, meta: { count: products.length, ai: !!key } });
+  await sb.from("pdna_usage_events").insert({ user_id: user.id, kind: "enrich", credits: products.length, meta: { count: products.length, ai: !!key } });
   return NextResponse.json({ results, creditsLeft: left, aiConfigured: !!key });
 }
