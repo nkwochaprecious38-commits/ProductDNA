@@ -82,6 +82,7 @@ create trigger pdna_on_auth_user_created after insert on auth.users for each row
 create or replace function public.pdna_consume_credits(n int) returns int language plpgsql security definer set search_path = public as $$
 declare lim int; used int; pl text; st text;
 begin
+  if n is null or n < 1 or n > 25 then raise exception 'invalid credit amount'; end if;
   select plan, plan_status, credits_used into pl, st, used from pdna_profiles where id = auth.uid();
   lim := case when st = 'active' then case pl when 'starter' then 500 when 'growth' then 2500 when 'scale' then 10000 else 50 end else 50 end;
   if used + n > lim then return -1; end if;
